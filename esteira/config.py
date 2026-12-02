@@ -16,6 +16,9 @@ DIRETORIO_URL = os.environ.get("NIMBUS_DIRETORIO_URL", "http://localhost:8765/mc
 
 _db = Path(os.environ.get("ESTEIRA_DB", "var/esteira.db"))
 CAMINHO_DB = _db if _db.is_absolute() else RAIZ / _db
+# A trilha fica num arquivo separado: o SessionService do ADK usa aiosqlite no
+# mesmo processo, e dividir o arquivo evita disputa de trava entre os dois.
+CAMINHO_TRILHA = CAMINHO_DB.with_name(CAMINHO_DB.stem + "-trilha.db")
 
 APP_NOME = "esteira"
 USUARIO_RH = "rh"

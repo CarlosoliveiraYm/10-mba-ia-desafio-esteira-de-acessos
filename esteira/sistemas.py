@@ -102,7 +102,17 @@ class Sistemas:
         )
         return resultado
 
+    async def tem_email(self) -> bool:
+        _, resposta = await self._chamar("email", "GET", "/email/contas", aceitos={200: "consultado"})
+        return self.email in resposta.json()["contas"]
+
     # GitHub
+
+    async def membro_github(self, time: str) -> bool:
+        _, resposta = await self._chamar(
+            "github", "GET", f"/github/times/{quote(time)}/membros", aceitos={200: "consultado"}
+        )
+        return self.email in resposta.json()["membros"]
 
     async def adicionar_github(self, time: str) -> str:
         _, resposta = await self._chamar(
@@ -121,12 +131,15 @@ class Sistemas:
     def chave_chat(self, canal: str) -> str:
         return f"{self.pedido_id}:{canal}:{self.email}"
 
-    async def adicionar_chat(self, canal: str) -> str:
-        """Confere antes e ainda manda a chave: a chave cobre a corrida entre a leitura e a escrita."""
-        _, lista = await self._chamar(
+    async def membro_chat(self, canal: str) -> bool:
+        _, resposta = await self._chamar(
             "chat", "GET", f"/chat/canais/{quote(canal)}/membros", aceitos={200: "consultado"}
         )
-        if any(r["email"] == self.email for r in lista.json()["registros"]):
+        return any(r["email"] == self.email for r in resposta.json()["registros"])
+
+    async def adicionar_chat(self, canal: str) -> str:
+        """Confere antes e ainda manda a chave: a chave cobre a corrida entre a leitura e a escrita."""
+        if await self.membro_chat(canal):
             return "ja_existia"
         resultado, _ = await self._chamar(
             "chat",

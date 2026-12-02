@@ -20,14 +20,14 @@ from typing import Any
 from google.adk.events import Event
 from google.adk.plugins.base_plugin import BasePlugin
 
-from esteira.config import CAMINHO_DB
+from esteira.config import CAMINHO_TRILHA
 
 _trava = threading.Lock()
 
 
 def _conectar() -> sqlite3.Connection:
-    CAMINHO_DB.parent.mkdir(parents=True, exist_ok=True)
-    conexao = sqlite3.connect(CAMINHO_DB, timeout=30)
+    CAMINHO_TRILHA.parent.mkdir(parents=True, exist_ok=True)
+    conexao = sqlite3.connect(CAMINHO_TRILHA, timeout=30)
     conexao.row_factory = sqlite3.Row
     return conexao
 
