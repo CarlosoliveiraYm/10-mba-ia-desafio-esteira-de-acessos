@@ -160,7 +160,7 @@ cp .env.example .env   # e preencha GOOGLE_API_KEY
 |---|---|---|
 | `GOOGLE_API_KEY` | (obrigatória) | Chave do Google AI Studio |
 | `GOOGLE_GENAI_USE_VERTEXAI` | `FALSE` | Usa a API do AI Studio, não a Vertex |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Modelo do agente extrator; troque para validar com outro modelo e poupar cota |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Modelo do agente extrator; troque para validar com outro modelo e poupar cota |
 | `NIMBUS_SISTEMAS_URL` | `http://localhost:8100` | Sistemas simulados |
 | `NIMBUS_DIRETORIO_URL` | `http://localhost:8765/mcp` | Diretório (MCP) |
 | `ESTEIRA_DB` | `var/esteira.db` | Sessões do ADK; a trilha fica ao lado, em `var/esteira-trilha.db` |
